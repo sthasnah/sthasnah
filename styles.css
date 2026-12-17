@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #172f32;
+  --muted: #718184;
+  --line: #dce7e4;
+  --green: #157b68;
+  --green-dark: #106554;
+  --mint: #e6f4f0;
+  --paper: #ffffff;
+  --background: #f3f8f6;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(201, 233, 223, .52), transparent 34rem),
+    var(--background);
+}
+
+button, input, select, textarea { font: inherit; }
+
+.page-shell {
+  width: min(100% - 40px, 840px);
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  height: 88px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand__mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: var(--green);
+  font: 700 25px/1 "Manrope", sans-serif;
+}
+.brand__name { font: 800 17px "Manrope", sans-serif; letter-spacing: -.5px; }
+
+.form-card {
+  overflow: hidden;
+  border: 1px solid rgba(220, 231, 228, .8);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 18px 56px rgba(29, 68, 61, .08);
+}
+
+.form-intro { padding: 38px 44px 30px; border-bottom: 1px solid #edf2f0; }
+.eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }
+.form-intro__title { margin: 0; font: 800 clamp(25px, 4vw, 32px)/1.2 "Manrope", sans-serif; letter-spacing: -1.2px; }
+.form-intro__copy { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+#patient-form { padding: 0 44px 38px; }
+.form-section { padding-top: 29px; }
+.form-section + .form-section { margin-top: 29px; padding-top: 27px; border-top: 1px solid #edf2f0; }
+.form-section__title { margin: 0 0 18px; font: 700 16px "Manrope", sans-serif; letter-spacing: -.2px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 20px; }
+.field { min-width: 0; }
+.field--full { grid-column: 1 / -1; }
+.field__label { display: block; margin-bottom: 7px; color: #344a4c; font-size: 12px; font-weight: 600; }
+.field__control {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: 0;
+  color: var(--ink);
+  background: #fff;
+  font-size: 13px;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.field__control::placeholder { color: #a4b0b0; }
+.field__control:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(21, 123, 104, .12); }
+textarea.field__control { min-height: 75px; resize: vertical; }
+select.field__control:invalid { color: #a4b0b0; }
+
+.privacy-note {
+  display: flex;
+  gap: 11px;
+  margin-top: 26px;
+  padding: 13px 15px;
+  border: 1px solid #d5ece5;
+  border-radius: 10px;
+  background: #f2faf7;
+}
+.privacy-note__icon {
+  display: grid;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green-dark);
+  background: #dcefe9;
+  font: 700 12px Georgia, serif;
+}
+.privacy-note__text { margin: 0; color: #45635d; font-size: 11px; line-height: 1.6; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.button { min-height: 43px; padding: 0 17px; border: 1px solid transparent; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .16s ease, transform .16s ease; }
+.button:active { transform: translateY(1px); }
+.button--secondary { border-color: var(--line); color: #536568; background: white; }
+.button--secondary:hover { background: #f6f9f8; }
+.button--primary { color: white; background: var(--green); }
+.button--primary:hover { background: var(--green-dark); }
+.form-status { display: none; margin: 16px 0 0; padding: 11px 13px; border-radius: 8px; color: #145e50; background: var(--mint); font-size: 12px; line-height: 1.5; }
+.form-status--visible { display: block; }
+.page-footer { padding: 22px 0 32px; color: #8a9998; text-align: center; font-size: 11px; }
+
+@media (max-width: 600px) {
+  .page-shell { width: min(100% - 24px, 840px); }
+  .page-header { height: 70px; }
+  .form-card { border-radius: 15px; }
+  .form-intro { padding: 28px 22px 23px; }
+  #patient-form { padding: 0 22px 26px; }
+  .form-grid { grid-template-columns: 1fr; gap: 15px; }
+  .field--full { grid-column: auto; }
+  .form-section { padding-top: 24px; }
+  .form-section + .form-section { margin-top: 24px; padding-top: 23px; }
+  .form-actions { flex-direction: column-reverse; }
+  .button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
